@@ -1,0 +1,625 @@
+/* =========================================
+   Portal Cafe - Shared Stylesheet
+   ========================================= */
+
+/* ---------- Theme Variables (change colors and fonts here) ---------- */
+:root {
+  /* Olive Heritage + Vintage Red Palette */
+  --color-primary: #30372B;
+  --color-accent: #87443F;
+  --color-accent-dark: #713A38;
+  --color-background: #EAE1D5;
+  --color-surface: #F5EFE6;
+  --color-soft: #D1BFB0;
+  --color-text: #3B3029;
+  --color-light-text: #F5EFE6;
+  --color-border: #C8B6A5;
+
+  /* Additional Vintage Red Tones */
+  --color-brick: #87443F;
+  --color-burgundy: #713A38;
+  --color-terracotta: #A65F43;
+
+  /* Typography */
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --radius: 12px;
+  --shadow: 0 4px 14px rgba(48, 55, 43, 0.12);
+}
+
+/* ---------- Basic Reset ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  /* keeps the footer at the bottom on short pages */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+h1 { font-size: 2.6rem; }
+h2 { font-size: 1.9rem; }
+h3 { font-size: 1.25rem; }
+
+/* ---------- Navigation Bar ---------- */
+.navbar {
+  background: var(--color-primary);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--color-light-text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  color: var(--color-light-text);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Highlights the page you are on */
+.nav-links a.active {
+  background: var(--color-accent);
+  font-weight: bold;
+}
+
+/* ---------- Hero Section (Home page) ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--color-soft), var(--color-background));
+  text-align: center;
+  padding: 5rem 1.25rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 1.75rem;
+}
+
+.hero-photo {
+  display: block;
+  width: 85%;
+  max-width: 1000px;
+  height: auto;
+  max-height: 480px;
+  object-fit: cover;
+  margin: 0 auto 1.75rem;
+  border-radius: 15px;
+}
+
+/* ---------- Page Title Banner (other pages) ---------- */
+.page-banner {
+  background: var(--color-soft);
+  text-align: center;
+  padding: 3rem 1.25rem;
+}
+
+/* ---------- General Section Layout ---------- */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-light-text);
+  border: none;
+  border-radius: 30px;
+  padding: 0.8rem 1.8rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-accent-dark);
+}
+
+/* ---------- Card Grid ---------- */
+.card-grid {
+  display: grid;
+  /* fits as many columns as there is room for */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.price {
+  color: var(--color-accent);
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* ---------- Image Placeholders ---------- */
+/* .placeholder is a styled box. .photo is for your real <img> later. */
+.placeholder,
+.photo {
+  display: flex;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.placeholder {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  background: var(--color-soft);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+/* ---------- Hours & Location Strip (Home page) ---------- */
+.info-strip {
+  background: var(--color-primary);
+  color: var(--color-light-text);
+  padding: 2.5rem 1.25rem;
+}
+
+.info-strip-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.info-strip h3 {
+  color: var(--color-light-text);
+}
+
+/* ---------- Menu Page ---------- */
+.menu-category {
+  margin-bottom: 3rem;
+}
+
+.menu-category h2 {
+  border-bottom: 3px solid var(--color-soft);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.menu-item .price {
+  white-space: nowrap;
+}
+
+/* ---------- Reservations Page ---------- */
+
+/* stops users resizing the special requests box */
+.reservation-form textarea {
+  resize: none;
+}
+
+.reservation {
+  max-width: 800px;
+}
+
+.reservation-form {
+  gap: 1.5rem;
+}
+
+.reservation-form fieldset {
+  border: none;
+  min-width: 0;
+}
+
+.reservation-form legend {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.reservation-form label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.contact-form select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #ffffff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* date, time and guests boxes share one height */
+.form-row input,
+.form-row select {
+  height: 3rem;
+}
+
+.form-row,
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.reservation-form .table-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.table-option span {
+  font-weight: normal;
+}
+
+/* keeps the radio button small (overrides the full-width inputs) */
+.reservation-form .table-option input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+/* highlights the chosen table */
+.reservation-form .table-option:has(input:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-soft);
+}
+
+/* ---------- Confirmation Message ---------- */
+.confirmation {
+  display: none;
+  text-align: center;
+  background: var(--color-soft);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.confirmation p {
+  margin-bottom: 1.25rem;
+}
+
+/* :target matches when the web address ends in #confirmed */
+.confirmation:target {
+  display: block;
+}
+
+/* hides the form once the confirmation is showing */
+.confirmation:target ~ .reservation-form,
+.confirmation:target ~ .note {
+  display: none;
+}
+
+.note {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.note a {
+  color: var(--color-accent);
+}
+
+/* ---------- Gallery Page ---------- */
+/* 6-column grid: every normal photo spans 2 columns (3 per row).
+   The first photo is a wide feature, and the last two are centred. */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+}
+
+.gallery-grid .card {
+  grid-column: span 2;
+  padding: 0.6rem 0.6rem 0;   /* creates a mat/frame around each photo */
+}
+
+.gallery-grid .card:first-child { grid-column: 1 / -1; }
+.gallery-grid .card:nth-child(5) { grid-column: 2 / span 2; }
+.gallery-grid .card:nth-child(6) { grid-column: 4 / span 2; }
+
+/* every photo gets the same shape, so nothing looks odd */
+.gallery-grid .photo {
+  display: block;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.gallery-grid .card:first-child .photo {
+  aspect-ratio: 2 / 1;
+}
+
+.gallery-grid figcaption {
+  padding: 0.9rem 1rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  font-size: 1.05rem;
+}
+
+/* ---------- About Page ---------- */
+.story {
+  max-width: 750px;
+  text-align: center;
+}
+
+.story p {
+  margin-bottom: 1rem;
+}
+
+.three-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.value-card {
+  padding: 1.5rem;
+}
+
+/* Team portraits: all photos are 3:4, so nothing is cropped or stretched */
+.team-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.role {
+  color: var(--color-accent);
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Contact Page ---------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+address {
+  font-style: normal;
+  margin-bottom: 2rem;
+}
+
+address a {
+  color: var(--color-accent);
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+.hours-table th,
+.hours-table td {
+  border: 1px solid var(--color-border);
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.hours-table th {
+  background: var(--color-soft);
+}
+
+/* ---------- Form Styling ---------- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+}
+
+.contact-form label {
+  font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.contact-form textarea {
+  resize: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--color-accent);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--color-primary);
+  color: var(--color-light-text);
+  text-align: center;
+  padding: 2rem 1.25rem;
+  /* thin divider, since the home page strip above is the same colour */
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.footer a {
+  color: var(--color-light-text);
+}
+
+/* ---------- Mobile Responsiveness ---------- */
+/* Tablets */
+@media (max-width: 850px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid .card,
+  .gallery-grid .card:nth-child(5),
+  .gallery-grid .card:nth-child(6) {
+    grid-column: auto;
+  }
+
+  .gallery-grid .card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-grid .card:first-child .photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  /* centres the odd photo left over on the last row */
+  .gallery-grid .card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.75rem);
+  }
+
+  .three-columns,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+
+  .nav-inner,
+  .info-strip-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav-links {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .menu-grid,
+  .gallery-grid,
+  .form-row,
+  .table-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid .card:last-child {
+    width: auto;
+    justify-self: stretch;
+  }
+
+  .gallery-grid .card:first-child .photo {
+    aspect-ratio: 4 / 3;
+  }
+}
