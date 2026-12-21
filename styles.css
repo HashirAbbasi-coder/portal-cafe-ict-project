@@ -142,7 +142,7 @@ h3 { font-size: 1.25rem; }
   padding: 3rem 1.25rem;
 }
 
-/* ---------- General Section Layout ---------- */
+/*General Section Layout */
 .section {
   max-width: 1100px;
   margin: 0 auto;
@@ -154,7 +154,7 @@ h3 { font-size: 1.25rem; }
   margin-bottom: 2rem;
 }
 
-/* ---------- Buttons ---------- */
+/* Buttons */
 .button {
   display: inline-block;
   background: var(--color-accent);
@@ -173,7 +173,7 @@ h3 { font-size: 1.25rem; }
   background: var(--color-accent-dark);
 }
 
-/* ---------- Card Grid ---------- */
+/* Card Grid  */
 .card-grid {
   display: grid;
   /* fits as many columns as there is room for */
