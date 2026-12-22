@@ -64,7 +64,7 @@ h3 { font-size: 1.25rem; }
 
 /* ---------- Navigation Bar ---------- */
 .navbar {
-  background: var(--color-accent);
+  background: var(--color-background);
 }
 
 .nav-inner {
